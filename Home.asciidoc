@@ -21,7 +21,7 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
                 <RowDefinition/>
             </Grid.RowDefinitions>
             <TextBlock Text="{Binding Text}" HorizontalAlignment="Center" FontWeight="Bold" FontSize="14" />
-            <vp:VirtualizingItemsPanel x:Name="MyPanel" Grid.Row="1" BorderThickness="0" ItemsSource="{Binding Items}" Scrollable="False">
+            <vp:VirtualizingItemsPanel x:Name="MyPanel" Grid.Row="1" BorderThickness="0" ItemsSource="{Binding Items}" Scrollable="False" Orientation="Vertical">
                 <vp:VirtualizingItemsPanel.ItemTemplate>
                     <DataTemplate>
                         <Grid Margin="6">
