@@ -1,5 +1,6 @@
 # Link
-https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel[NuGet]
+
+https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
 
 # Code
 
