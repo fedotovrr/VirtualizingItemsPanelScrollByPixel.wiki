@@ -21,7 +21,8 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
                 <RowDefinition/>
             </Grid.RowDefinitions>
             <TextBlock Text="{Binding Text}" HorizontalAlignment="Center" FontWeight="Bold" FontSize="14" />
-            <vp:VirtualizingItemsPanel x:Name="MyPanel" Grid.Row="1" BorderThickness="0" ItemsSource="{Binding Items}" Scrollable="False" Orientation="Vertical">
+            <vp:VirtualizingItemsPanel x:Name="MyPanel" Grid.Row="1" BorderThickness="0"
+                ItemsSource="{Binding Items}" Scrollable="False" Orientation="Vertical">
                 <vp:VirtualizingItemsPanel.ItemTemplate>
                     <DataTemplate>
                         <Grid Margin="6">
@@ -34,7 +35,8 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
                                 <Button Width="14" Height="14"/>
                             </StackPanel>
                             <Border Grid.Row="1" Background="#FFB0F9B1" HorizontalAlignment="Left">
-                                <TextBox Text="{Binding Text}" Margin="10" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap"/>
+                                <TextBox Text="{Binding Text}" Margin="10" IsReadOnly="True" 
+                                Background="Transparent" BorderThickness="0" TextWrapping="Wrap"/>
                             </Border>
                         </Grid>
                     </DataTemplate>
@@ -52,7 +54,8 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
         public Window1()
         {
             InitializeComponent();
-            DataContext = new Model() { Text = "Sample", Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item() { Text = i.ToString() }).ToList() };
+            DataContext = new Model() { Text = "Sample", 
+                Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item() { Text = i.ToString() }).ToList() };
             new Task(() => { Thread.Sleep(50); Dispatcher.Invoke(() => MyPanel.ScrollIntoView(40)); }).Start();
         }
 
