@@ -20,7 +20,7 @@
                 <RowDefinition/>
             </Grid.RowDefinitions>
             <TextBlock Text="{Binding Text}" HorizontalAlignment="Center" FontWeight="Bold" FontSize="14" />
-            <vp:VirtualizingItemsPanel Grid.Row="1" BorderThickness="0" ItemsSource="{Binding Items}" Scrollable="False">
+            <vp:VirtualizingItemsPanel x:Name="MyPanel" Grid.Row="1" BorderThickness="0" ItemsSource="{Binding Items}" Scrollable="False">
                 <vp:VirtualizingItemsPanel.ItemTemplate>
                     <DataTemplate>
                         <Grid Margin="6">
@@ -52,6 +52,7 @@
         {
             InitializeComponent();
             DataContext = new Model() { Text = "Sample", Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item() { Text = i.ToString() }).ToList() };
+            new Task(() => { Thread.Sleep(50); Dispatcher.Invoke(() => MyPanel.ScrollIntoView(40)); }).Start();
         }
 
         public class Model
