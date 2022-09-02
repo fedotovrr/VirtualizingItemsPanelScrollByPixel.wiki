@@ -36,7 +36,7 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
                             </StackPanel>
                             <Border Grid.Row="1" Background="#FFB0F9B1" HorizontalAlignment="Left">
                                 <TextBox Text="{Binding Text}" Margin="10" IsReadOnly="True" 
-                                Background="Transparent" BorderThickness="0" TextWrapping="Wrap"/>
+                                    Background="Transparent" BorderThickness="0" TextWrapping="Wrap"/>
                             </Border>
                         </Grid>
                     </DataTemplate>
@@ -55,7 +55,7 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
         {
             InitializeComponent();
             DataContext = new Model() { Text = "Sample", 
-                Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item() { Text = i.ToString() }).ToList() };
+              Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item() { Text = i.ToString() }).ToList() };
             new Task(() => { Thread.Sleep(50); Dispatcher.Invoke(() => MyPanel.ScrollIntoView(40)); }).Start();
         }
 
