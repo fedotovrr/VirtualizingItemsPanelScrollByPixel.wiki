@@ -55,7 +55,7 @@ https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel/[NuGet]
         {
             InitializeComponent();
             DataContext = new Model() { Text = "Sample", 
-              Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item(){ Text = i.ToString() }).ToList() };
+              Items = Enumerable.Range(0, 100).Select((x, i) => new Model.Item(){ Text=i.ToString() }).ToList() };
             new Task(() => { Thread.Sleep(50); Dispatcher.Invoke(() => MyPanel.ScrollIntoView(40)); }).Start();
         }
 
