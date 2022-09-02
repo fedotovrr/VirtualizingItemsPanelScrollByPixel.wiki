@@ -2,8 +2,7 @@
 [NuGet](https://www.nuget.org/packages/VirtualizingItemsPanelScrollByPixel)
 
 Code
-`
-    public partial class Window1 : Window
+`    public partial class Window1 : Window
     {
         public Window1()
         {
@@ -25,5 +24,4 @@ Code
                 public string Text { get; set; }
             }
         }
-    }
-`
+    }`
